@@ -71,7 +71,7 @@ test("research profile includes background and certificates without editor decor
   assert.match(html, /Python for Machine Learning/);
   assert.doesNotMatch(
     html,
-    /Interactive profile editor|skills\.json|profile\.ts|projects\.ts|UTF-8|openToWork|Recorded panel count|Student wallet/,
+    /Interactive profile editor|skills\.json|profile\.ts|projects\.ts|UTF-8|openToWork/,
   );
 });
 test("interactive demos are on their case studies", () => {
@@ -130,4 +130,16 @@ test("homepage exposes a profile and a share preview", () => {
   const data = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)?.[1]);
   assert.equal(data.mainEntity["@type"], "Person");
   assert.equal(data.mainEntity.name, "Malireddy Thanoj Kumar");
+});
+
+test("all eight cards expose interactive previews and detail controls", () => {
+  for (const route of ["index", "projects"]) {
+    const html = readPage(route).split("</main>")[0];
+    assert.equal((html.match(/aria-label="View [^"]+ details"/g) || []).length, 8);
+    for (const label of ["Recorded panel count", "Classification model", "Student wallet",
+      "Feature weights", "Answer ranking", "Voice loop", "Reserve a spot", "Book visit"]) {
+      assert.ok(html.includes(label), route + " " + label);
+    }
+    assert.ok(html.includes("github.com/thanoj44/digipay"));
+  }
 });

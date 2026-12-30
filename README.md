@@ -48,7 +48,7 @@ The tests read the output from the most recent build. Rebuild after changing con
 | `tests/portfolio.test.mjs` | Build checks for navigation, project links and the résumé |
 | `vercel.json` | Vercel framework selection and HTTP headers |
 
-Add a project with a unique lowercase slug in `data/projects.ts`. Projects with a preview or `featured: true` also appear on the homepage. Keep any chart values in sync with the exported evaluation results. The FieldSathi and DigiPay previews use illustrative data.
+Add a project with a unique lowercase slug in `data/projects.ts`. Both galleries show all projects. Set `facts` to two label and value pairs and choose a `demo` or `preview` for each card. The Details panel uses the case study sections. Keep any chart values in sync with the exported evaluation results. The FieldSathi and DigiPay previews use illustrative data.
 
 ## Deployment
 

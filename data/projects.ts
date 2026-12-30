@@ -5,22 +5,22 @@ export interface Project {
   summary: string;
   tools: string[];
   repo?: string;
-  featured?: boolean;
   demo?: "parking" | "hospital";
-  preview?: "field" | "accuracy" | "wallet";
+  preview?: "field" | "accuracy" | "wallet" | "voice" | "ranking" | "fusion";
+  facts: [string, string][];
   sections: [string, string][];
 }
 
 export const projects: Project[] = [
   {
     slug: "vehicle-parking-app",
+    facts: [["Allocation","First free"],["Billing","Hourly"]],
     title: "Vehicle Parking App",
     demo: "parking",
     category: "Full-stack development",
     summary:
       "Automatically assigns the first free spot and calculates the fee from the time parked",
     tools: ["Python", "Flask", "SQLite", "Bootstrap"],
-    featured: true,
     sections: [
       [
         "Assigning a spot",
@@ -38,13 +38,13 @@ export const projects: Project[] = [
   },
   {
     slug: "hospital-management-app",
+    facts: [["User roles","3"],["Reports","Monthly"]],
     title: "Hospital Management App",
     demo: "hospital",
     category: "Full-stack development",
     summary:
       "Checks both doctor and patient availability before booking a visit and sends daily reminders",
     tools: ["Vue.js", "Flask", "SQLite", "Celery", "Redis"],
-    featured: true,
     sections: [
       [
         "Coordinating appointments",
@@ -62,6 +62,7 @@ export const projects: Project[] = [
   },
   {
     slug: "fieldsathi-ai",
+    facts: [["Capture","Offline"],["Review","Human"]],
     title: "FieldSathi AI",
     category: "Applied AI",
     summary:
@@ -86,6 +87,7 @@ export const projects: Project[] = [
   },
   {
     slug: "apple-leaf-classifier",
+    facts: [["Test images","260"],["Correct","243"]],
     title: "Apple Leaf Classifier",
     category: "Computer vision",
     summary:
@@ -110,6 +112,8 @@ export const projects: Project[] = [
   },
   {
     slug: "digipay",
+    facts: [["Payment","QR code"],["Access","Role-based"]],
+    repo: "digipay",
     title: "DigiPay",
     category: "Full-stack development",
     summary: "A campus wallet for students who can’t carry a phone to school",
@@ -132,6 +136,8 @@ export const projects: Project[] = [
   },
   {
     slug: "redrvfl",
+    facts: [["Status","Proposal"],["Output","Ridge"]],
+    preview: "fusion",
     title: "Forecasting with RedRVFL",
     category: "Research",
     summary:
@@ -154,7 +160,8 @@ export const projects: Project[] = [
   },
   {
     slug: "graduate-robot",
-    featured: true,
+    facts: [["Input","Speech"],["Animation","3D lip sync"]],
+    preview: "voice",
     title: "Graduate Robot",
     category: "Voice AI",
     summary:
@@ -174,6 +181,8 @@ export const projects: Project[] = [
   },
   {
     slug: "smart-mcq-solver",
+    facts: [["Choices","5"],["Metric","MAP@3"]],
+    preview: "ranking",
     title: "Smart MCQ Solver",
     category: "Natural language processing",
     summary:
@@ -193,4 +202,4 @@ export const projects: Project[] = [
   },
 ];
 
-export const featured = projects.filter((project) => project.preview || project.featured);
+

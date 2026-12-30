@@ -96,3 +96,14 @@
     font-size: 0.67rem;
   }
 }
+.preview button[aria-pressed="true"] {
+  color:var(--surface);
+  background:var(--accent);
+  border-color:var(--accent);
+}
+.preview .track {height:9px}
+.preview .track div {transition:width .18s}
+.preview .row b {font-weight:700}
+.preview .amount {font-size:1.65rem}
+.preview output {font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){.preview .track div{transition:none}}

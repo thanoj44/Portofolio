@@ -1,9 +1,9 @@
 import Link from "next/link";
-import ProjectCard from "@/components/ProjectCard";
+import ProjectGallery from "@/components/ProjectCard";
 import { ResearchGuide, Contact } from "@/components/PortfolioFeatures";
 import { Skills } from "@/components/InteractiveSections";
 import { education, experience, profile, recognition, courses } from "@/data/profile";
-import { featured, projects } from "@/data/projects";
+import { projects } from "@/data/projects";
 
 export const metadata = {
   alternates: { canonical: profile.site },
@@ -89,16 +89,12 @@ export default function Home() {
       </section>
       <section id="projects" className="block">
         <div className="heading">
-          <h2>Selected projects</h2>
+          <h2>Featured projects</h2>
           <Link className="text-link" href="/projects">
             All {projects.length} projects
           </Link>
         </div>
-        <div className="cards">
-          {featured.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
-          ))}
-        </div>
+        <ProjectGallery />
       </section>
       <section id="experience" className="block">
         <h2>Experience</h2>
