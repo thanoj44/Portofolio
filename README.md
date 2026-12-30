@@ -33,7 +33,8 @@ The tests read the output from the most recent build. Rebuild after changing con
 | `app/opengraph-image.tsx` | Social preview generated at build time |
 | `components/PortfolioFeatures.tsx` | Research guide and email drafts |
 | `app/layout.tsx` | Shared navigation, footer, fonts and metadata |
-| `app/page.tsx` | Homepage content and section order |
+| `app/page.tsx` | Homepage introduction and featured projects |
+| `app/[section]/page.tsx` | Individual profile pages |
 | `app/projects/page.tsx` | All projects |
 | `app/projects/[slug]/page.tsx` | Individual case studies and static route generation |
 | `app/globals.css` | Colors, typography, light and dark themes, responsive layouts |
@@ -48,7 +49,7 @@ The tests read the output from the most recent build. Rebuild after changing con
 | `tests/portfolio.test.mjs` | Build checks for navigation, project links and the résumé |
 | `vercel.json` | Vercel framework selection and HTTP headers |
 
-Add a project with a unique lowercase slug in `data/projects.ts`. Both galleries show all projects. Set `facts` to two label and value pairs and choose a `demo` or `preview` for each card. The Details panel uses the case study sections. Keep any chart values in sync with the exported evaluation results. The FieldSathi and DigiPay previews use illustrative data.
+Add a project with a unique lowercase slug in `data/projects.ts`. The directory shows all projects. The homepage uses the three slugs in the highlights list in ProjectCard.tsx. Set `facts` to two label and value pairs and choose a `demo` or `preview` for each card. The Details panel uses the case study sections. Keep any chart values in sync with the exported evaluation results. The FieldSathi and DigiPay previews use illustrative data.
 
 ## Deployment
 

@@ -24,7 +24,7 @@ test("all listed projects resolve to standalone, linked pages", () => {
   assert.ok(paths.size >= 8);
   for (const slug of ["vehicle-parking-app", "hospital-management-app"]) {
     assert.ok(paths.has("projects/" + slug));
-    assert.ok(readPage("index").includes('href="/projects/' + slug + '"'));
+    assert.ok(listing.split("<main")[1].includes('href="/projects/' + slug + '"'));
   }
   for (const path of paths) {
     const html = readPage(path);
@@ -53,26 +53,18 @@ test("portfolio pages have no trailing display dots", () => {
   }
 });
 
-test("research profile includes background and certificates without editor decoration", () => {
-  const html = readPage("index").split("</main>")[0];
-  for (const id of [
-    "about",
-    "research",
-    "projects",
-    "experience",
-    "education",
-    "achievements",
-    "skills",
-    "contact",
-  ]) {
-    assert.ok(html.includes('id="' + id + '"'), id);
-  }
-  assert.match(html, /Selected certificates/);
-  assert.match(html, /Python for Machine Learning/);
-  assert.doesNotMatch(
-    html,
-    /Interactive profile editor|skills\.json|profile\.ts|projects\.ts|UTF-8|openToWork/,
-  );
+const main = route => readPage(route).split('<main id="main">')[1].split("</main>")[0];
+const sections = ["about","research","projects","experience","education","achievements","skills","contact"];
+
+test("the homepage shows exactly three highlights and no full profile sections", () => {
+  const html = main("index");
+  assert.equal((html.match(/<article/g) || []).length, 3);
+  assert.equal((html.match(/href="\/projects"/g) || []).length, 2);
+  for (const slug of ["fieldsathi-ai","apple-leaf-classifier","hospital-management-app"])
+    assert.ok(html.includes('href="/projects/' + slug + '"'));
+  assert.doesNotMatch(html, /Vehicle Parking App|Student wallet|Filter projects|Selected certificates|Interactive profile editor|openToWork/);
+  assert.match(main("education"), /Selected certificates/);
+  assert.match(main("education"), /Python for Machine Learning/);
 });
 test("interactive demos are on their case studies", () => {
   assert.match(readPage("projects/fieldsathi-ai"), /Recorded panel count/);
@@ -81,7 +73,7 @@ test("interactive demos are on their case studies", () => {
 });
 
 test("both documents are available in navigation and contact", () => {
-  const html = readPage("index").split("</main>")[0];
+  const html = readPage("contact").split("</main>")[0];
   for (const name of ["CV", "Resume"]) {
     const path = "/Thanoj-Kumar-" + name + ".pdf";
     assert.ok(html.split('href="' + path + '" download').length >= 3);
@@ -94,34 +86,29 @@ test("parking and appointment controls are marked as demonstrations", () => {
     ["vehicle-parking-app", "Reserve a spot"],
     ["hospital-management-app", "Book visit"],
   ]) {
-    for (const route of ["index", "projects", "projects/" + slug]) {
-      const html = readPage(route).split("</main>")[0];
+    for (const route of ["projects", "projects/" + slug]) {
+      const html = main(route);
       assert.ok(html.includes("Sample demo") && html.includes(action));
     }
   }
 });
 
-test("portfolio navigation and search reach the entire profile", () => {
+test("each top-level route isolates its content and search targets resolve", () => {
   const html = readPage("index");
-  for (const id of [
-    "about",
-    "research",
-    "projects",
-    "experience",
-    "achievements",
-    "education",
-    "skills",
-    "contact",
-    "manuscripts",
-    "flipkart",
-    "iit-madras",
-    "course-0",
-  ]) {
-    assert.ok(html.includes('href="/#' + id + '"'), id);
-    assert.ok(html.includes('id="' + id + '"'), id);
+  for (const route of sections) {
+    assert.ok(html.split("</nav>")[0].includes('href="/' + route + '"'));
+    const body = main(route);
+    assert.equal((body.match(/<h1[ >]/g) || []).length, 1);
+    for (const other of sections.filter(s => s !== route))
+      assert.ok(!body.includes('id="' + other + '"'), other);
   }
-  assert.match(html, /Explore the proposed model/);
-  assert.match(html, /Open email draft/);
+  for(const [route,id] of [["experience","manuscripts"],["achievements","flipkart"],["education","iit-madras"],["education","course-0"]]){
+    assert.ok(html.includes('href="/'+route+'#'+id+'"'));
+    assert.ok(main(route).includes('id="'+id+'"'));
+  }
+  assert.match(main("research"), /Explore the proposed model/);
+  assert.match(main("contact"), /Open email draft/);
+  assert.match(main("contact"), /mailto:thanojkumar1379@gmail.com/);
 });
 
 test("homepage exposes a profile and a share preview", () => {
@@ -133,8 +120,8 @@ test("homepage exposes a profile and a share preview", () => {
 });
 
 test("all eight cards expose interactive previews and detail controls", () => {
-  for (const route of ["index", "projects"]) {
-    const html = readPage(route).split("</main>")[0];
+  for (const route of ["projects"]) {
+    const html = main(route);
     assert.equal((html.match(/aria-label="View [^"]+ details"/g) || []).length, 8);
     for (const label of ["Recorded panel count", "Classification model", "Student wallet",
       "Feature weights", "Answer ranking", "Voice loop", "Reserve a spot", "Book visit"]) {

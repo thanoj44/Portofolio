@@ -27,11 +27,14 @@ function Links({ project }: { project: Project }) {
   </>;
 }
 
-export default function ProjectGallery() {
+const highlights = ["fieldsathi-ai", "apple-leaf-classifier", "hospital-management-app"]
+  .map(slug => projects.find(p => p.slug === slug)!);
+
+export default function ProjectGallery({ featured = false }: { featured?: boolean }) {
   const [category, setCategory] = useState("All");
   const [index, setIndex] = useState(0);
   const modal = useRef<HTMLDialogElement>(null);
-  const visible = projects.filter(p => category === "All" || group(p) === category);
+  const visible = featured ? highlights : projects.filter(p => category === "All" || group(p) === category);
   const current = visible[index] ?? visible[0];
 
   function inspect(i: number) {
@@ -42,11 +45,11 @@ export default function ProjectGallery() {
   }
 
   return <>
-    <div className={styles.filters} role="group" aria-label="Filter projects">
+    {!featured && <div className={styles.filters} role="group" aria-label="Filter projects">
       {categories.map(c => <button key={c} aria-pressed={category === c}
         onClick={() => { setIndex(0); setCategory(c); }}>{c}</button>)}
       <span role="status">{visible.length} {visible.length === 1 ? "project" : "projects"}</span>
-    </div>
+    </div>}
     <div className={styles.grid}>
       {visible.map((project, i) => (
         <article key={project.slug} className={styles.card}>

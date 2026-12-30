@@ -6,19 +6,11 @@ import { useEffect, useRef, useState } from "react";
 import { profile, education, experience, recognition, courses, skills } from "@/data/profile";
 import { projects } from "@/data/projects";
 
-const sections = [
-  "About",
-  "Research",
-  "Projects",
-  "Experience",
-  "Achievements",
-  "Education",
-  "Skills",
-  "Contact",
-];
+import { sections } from "@/data/sections";
+
 const commands: { label: string; href: string; kind: string; keywords?: string }[] = [
   { label: "Home", href: "/", kind: "Page" },
-  ...sections.map((label) => ({ label, href: "/#" + label.toLowerCase(), kind: "Section" })),
+  ...sections.map((label) => ({ label, href: "/" + label.toLowerCase(), kind: "Section" })),
   { label: "All projects", href: "/projects", kind: "Page" },
   ...projects.map((item) => ({
     label: item.title,
@@ -28,31 +20,31 @@ const commands: { label: string; href: string; kind: string; keywords?: string }
   })),
   ...experience.map((job) => ({
     label: job.company,
-    href: "/#" + job.id,
+    href: "/experience#" + job.id,
     kind: "Experience",
     keywords: [job.position, job.description, ...job.tools].join(" "),
   })),
   ...recognition.map((r) => ({
     label: r.event,
-    href: "/#" + r.id,
+    href: "/achievements#" + r.id,
     kind: "Achievement",
     keywords: r.result + " " + r.detail,
   })),
   ...education.map((e) => ({
     label: e.school,
-    href: "/#" + e.id,
+    href: "/education#" + e.id,
     kind: "Education",
     keywords: e.course,
   })),
   ...courses.map(([org, title], i) => ({
     label: title,
-    href: "/#course-" + i,
+    href: "/education#course-" + i,
     kind: "Certificate",
     keywords: org,
   })),
   ...skills.map(([group, items]) => ({
     label: group,
-    href: "/#skills-" + encodeURIComponent(group),
+    href: "/skills#skills-" + encodeURIComponent(group),
     kind: "Skills",
     keywords: items,
   })),
@@ -72,7 +64,6 @@ function normalize(text: string) {
 
 export default function Navigation() {
   const path = usePathname();
-  const [active, setActive] = useState("");
   const [open, setOpen] = useState(false);
   const [light, setLight] = useState(true);
   const [query, setQuery] = useState("");
@@ -140,20 +131,18 @@ export default function Navigation() {
 
   useEffect(() => {
     if (path !== "/") return;
-    const nodes = sections.map((label) => document.getElementById(label.toLowerCase()));
-    function scroll() {
-      const current = nodes
-        .filter((node) => node && node.getBoundingClientRect().top <= 125)
-        .at(-1);
-      setActive(
-        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3
-          ? "contact"
-          : (current?.id ?? ""),
-      );
+    // Preserve bookmarks from the original single-page portfolio.
+    function followBookmark() {
+      const key = window.location.hash.slice(1);
+      if (!key || key === "top" || key === "main") return;
+      const target = commands.find(c => c.href.endsWith("#" + key))?.href;
+      if (target) window.location.replace(target);
+      else if (key === "certificates") window.location.replace("/education#certificates");
+      else if (sections.some(s => s.toLowerCase() === key)) window.location.replace("/" + key);
     }
-    scroll();
-    window.addEventListener("scroll", scroll, { passive: true });
-    return () => window.removeEventListener("scroll", scroll);
+    followBookmark();
+    window.addEventListener("hashchange", followBookmark);
+    return () => window.removeEventListener("hashchange", followBookmark);
   }, [path]);
 
   return (
@@ -169,16 +158,16 @@ export default function Navigation() {
       >
         <div className="container bar">
           <nav id="navigation" className={open ? "open" : ""} aria-label="Main">
+            <Link href="/" onClick={() => setOpen(false)} aria-current={path === "/" ? "page" : undefined}>Home</Link>
             {sections.map((label) => {
               const id = label.toLowerCase();
-              const here =
-                path === "/" ? active === id : path.startsWith("/projects") && id === "projects";
+              const here = path.split("/")[1] === id;
               return (
                 <Link
                   key={id}
-                  href={"/#" + id}
+                  href={"/" + id}
                   onClick={() => setOpen(false)}
-                  aria-current={here ? "location" : undefined}
+                  aria-current={here ? "page" : undefined}
                 >
                   {label}
                 </Link>

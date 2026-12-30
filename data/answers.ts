@@ -17,16 +17,16 @@ function words(s: string) {
 function add(answer: Answer,...samples:string[]) {
   for(const s of samples) examples.push({terms:words(s),answer});
 }
-const intro: Answer = {title:profile.name,body:profile.title+" based in "+profile.location+". At Manuscripts, I build school software and voice ordering features. At SRM University-AP, I studied financial forecasting",links:[["Experience","/#experience"],["Résumé",profile.resume]]};
+const intro: Answer = {title:profile.name,body:profile.title+" based in "+profile.location+". At Manuscripts, I build school software and voice ordering features. At SRM University-AP, I studied financial forecasting",links:[["Experience","/experience"],["Résumé",profile.resume]]};
 add(intro,"hello hi hey introduction overview profile background location based live","why hire strengths fit recruiter summary");
 add({title:"Résumé and CV",body:"Download a short résumé or open the longer CV for more detail",links:[["Résumé PDF",profile.resume],["CV PDF",profile.cv]]},"resume cv download pdf");
 add({title:"Get in touch",body:profile.email,links:[["Email","mailto:"+profile.email],["LinkedIn",profile.linkedin],["GitHub",profile.github]]},"contact email reach connect linkedin github","available availability opportunities hiring jobs");
-add({title:"Education",body:education.map(e=>e.course+" at "+e.school).join(" · "),links:[["Education","/#education"]]},"degree education college study studying studies university iit madras iiit ongole rgukt");
-add({title:"Recognition",body:recognition.map(r=>r.event+" — "+r.result).join(" · "),links:[["Achievements","/#achievements"]]},"award achievement hackathons competitions recognition flipkart grid ideathon mumbaihacks");
-add({title:"Certificates",body:courses.map(([org,title])=>org+" — "+title).join(" · "),links:[["Certificates","/#certificates"]]},"certificate certification certifications courses coursera training");
-add({title:"Experience",body:experience.map(e=>e.position+" at "+e.company).join(" · "),links:[["Career timeline","/#experience"]]},"internship experience jobs career work history");
-for(const job of experience) add({title:job.company,body:job.position+" · "+job.dates+". "+job.description,links:[[job.company,"/#"+job.id]]},job.company,job.id==="manuscripts"?"current role currently working voice ordering school assistant":"",job.position);
-add({title:"Technical skills",body:skills.slice(0,4).map(s=>s[1]).join(" · "),links:[["All skills","/#skills"]]},"skill tech stack technologies languages frameworks tool programming");
+add({title:"Education",body:education.map(e=>e.course+" at "+e.school).join(" · "),links:[["Education","/education"]]},"degree education college study studying studies university iit madras iiit ongole rgukt");
+add({title:"Recognition",body:recognition.map(r=>r.event+" — "+r.result).join(" · "),links:[["Achievements","/achievements"]]},"award achievement hackathons competitions recognition flipkart grid ideathon mumbaihacks");
+add({title:"Certificates",body:courses.map(([org,title])=>org+" — "+title).join(" · "),links:[["Certificates","/education#certificates"]]},"certificate certification certifications courses coursera training");
+add({title:"Experience",body:experience.map(e=>e.position+" at "+e.company).join(" · "),links:[["Career timeline","/experience"]]},"internship experience jobs career work history");
+for(const job of experience) add({title:job.company,body:job.position+" · "+job.dates+". "+job.description,links:[[job.company,"/experience#"+job.id]]},job.company,job.id==="manuscripts"?"current role currently working voice ordering school assistant":"",job.position);
+add({title:"Technical skills",body:skills.slice(0,4).map(s=>s[1]).join(" · "),links:[["All skills","/skills"]]},"skill tech stack technologies languages frameworks tool programming");
 function group(title:string,body:string,items:Project[],...samples:string[]){
   add({title,body,links:[...items.map(projectLink),["All projects","/projects"]]},...samples);
 }
@@ -41,7 +41,7 @@ for(const p of projects){
   if(p.preview==="accuracy") add({...answer,body:p.sections[1][1]},"accuracy result test score apple leaf classifier performance");
   if(p.slug==="redrvfl") add({...answer,body:experience[1].description},"srm research forecasting attention redrvfl financial time series");
 }
-for(const [area,items] of skills) add({title:area,body:items,links:[["Skills","/#skills"]]},items);
+for(const [area,items] of skills) add({title:area,body:items,links:[["Skills","/skills"]]},items);
 
 // TF-IDF nearest-neighbor retrieval over public project passages and example questions.
 const idf = new Map<string,number>();
@@ -50,7 +50,7 @@ for(const [t,n] of idf) idf.set(t,1+Math.log((1+examples.length)/(1+n)));
 const weight=(t:string)=>(idf.get(t)||1)**2;
 const norm=(terms:string[])=>Math.sqrt(terms.reduce((n,t)=>n+weight(t),0))||1;
 const index=examples.map(e=>({...e,length:norm(e.terms)}));
-const unknown:Answer={title:"I couldn’t confirm that",body:"Try asking about a specific project, internship or skill, or contact Thanoj directly",links:[["Contact","/#contact"]]};
+const unknown:Answer={title:"I couldn’t confirm that",body:"Try asking about a specific project, internship or skill, or contact Thanoj directly",links:[["Contact","/contact"]]};
 export function answerFor(question:string,previous?:Project):Answer {
   const q=words(question);
   if(/\b(salary|compensation|phone|address|age|gpa|cgpa|birthday|password|stipend|notice period)\b/i.test(question)) return unknown;
@@ -64,7 +64,7 @@ export function answerFor(question:string,previous?:Project):Answer {
   }
   if(q.includes("research") && !q.includes("internship")) {
     const p=projects.find(p=>p.slug==="redrvfl")!;
-    return {title:p.title,body:experience[1].description,links:[projectLink(p),["Research guide","/#research"]],project:p};
+    return {title:p.title,body:experience[1].description,links:[projectLink(p),["Research guide","/research"]],project:p};
   }
   if(previous && q.every(w=>/^(tech|stack|tool|used|built|using|code|source|github|details|work|works|result|accuracy|technologies|demo|link)$/.test(w))){
     const item=examples.find(e=>e.answer.project===previous)!.answer;

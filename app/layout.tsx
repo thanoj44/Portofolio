@@ -31,6 +31,8 @@ export default function Layout({ children }: { children: ReactNode }) {
           <span>
             © {new Date().getFullYear()} {profile.name}
           </span>
+          <a href={"mailto:" + profile.email}>{profile.email}</a>
+          <Link href="/contact">Contact</Link>
           <Link href="#top">Back to top</Link>
         </footer>
         <Guide />

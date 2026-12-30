@@ -46,7 +46,7 @@ export function Contact() {
   return (
     <section id="contact" className="block">
       <div>
-        <h2>Get in touch</h2>
+        <h1>Get in touch</h1>
         <p>
           I’m open to engineering roles, research collaborations and conversations about my projects
         </p>
